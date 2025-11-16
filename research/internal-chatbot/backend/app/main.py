@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from app.config import settings
-from app.api.routes import health, chat
+from app.api.routes import health, chat, projects
 from app.utils.logger import setup_logger
 from pathlib import Path
 
@@ -13,7 +13,7 @@ logger = setup_logger(__name__)
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="AI-powered internal chatbot using RAG and LLM technology",
+    description="DevCenter AI Chatbot - Intelligent project creation assistant with RAG and LLM",
 )
 
 # Configure CORS
@@ -28,6 +28,7 @@ app.add_middleware(
 # Include routers
 app.include_router(health.router, tags=["Health"])
 app.include_router(chat.router, prefix="/api", tags=["Chat"])
+app.include_router(projects.router, prefix="/api", tags=["Projects"])
 
 
 @app.on_event("startup")
